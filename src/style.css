@@ -1,0 +1,144 @@
+:root {
+  font-family: "Avenir Next Condensed", "DIN Condensed", "Bahnschrift", sans-serif;
+  color: #ecf3d6;
+  background: #07120d;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.terrain-shell {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(166, 214, 94, 0.16), transparent 28rem),
+    radial-gradient(circle at 80% 12%, rgba(81, 156, 118, 0.14), transparent 24rem),
+    linear-gradient(160deg, #07120d 0%, #10251a 50%, #050807 100%);
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.hud {
+  position: absolute;
+  pointer-events: none;
+  left: clamp(1rem, 3vw, 2rem);
+  top: clamp(1rem, 3vw, 2rem);
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(222, 239, 173, 0.2);
+  border-radius: 1.1rem;
+  background: rgba(7, 18, 13, 0.72);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(18px);
+}
+
+.hud h1 {
+  margin: 0 0 0.45rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 4vw, 3.6rem);
+  line-height: 0.88;
+}
+
+.hud p {
+  margin: 0.25rem 0;
+  color: rgba(236, 243, 214, 0.76);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.stat {
+  padding: 0.6rem;
+  border-radius: 0.8rem;
+  background: rgba(236, 243, 214, 0.08);
+}
+
+.stat strong {
+  display: block;
+  color: #f4ffb1;
+  font-size: 1.2rem;
+}
+
+.stat span {
+  color: rgba(236, 243, 214, 0.62);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid rgba(244, 255, 177, 0.78);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 1.2rem rgba(244, 255, 177, 0.35);
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgba(244, 255, 177, 0.82);
+  transform: translate(-50%, -50%);
+}
+
+.crosshair::before {
+  width: 0.32rem;
+  height: 1px;
+}
+
+.crosshair::after {
+  width: 1px;
+  height: 0.32rem;
+}
+
+@media (max-width: 720px) {
+  .hud {
+    right: 1rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
